@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ButterlyBinary — Decentralized Prediction Market | BNB Chain</title>
+    <meta name="description" content="One question, two outcomes. A decentralized prediction market based on Twitter activity, running on BNB Smart Chain. Pick a side, stake BNB, win the pool.">
+    <meta name="author" content="ButterlyBinary">
+    <meta name="keywords" content="ButterlyBinary, prediction market, BNB Chain, crypto, CZ, Binance, decentralized, DeFi, binary prediction">
+    <meta name="theme-color" content="#0a0b14">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ButterlyBinary">
+    <meta property="og:title" content="ButterlyBinary — Decentralized Prediction Market | BNB Chain">
+    <meta property="og:description" content="One question, two outcomes. A decentralized prediction market based on Twitter activity, running on BNB Smart Chain.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ButterlyBinary — Decentralized Prediction Market | BNB Chain">
+    <meta name="twitter:description" content="One question, two outcomes. Pick a side, stake BNB, win the pool.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">
+                    <span>BB</span>
+                </div>
+                <span class="logo-text">ButterlyBinary</span>
+            </a>
+            <div class="nav-links">
+                <a href="#markets" class="nav-link">Markets</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <a href="https://x.com/" target="_blank" rel="noopener" class="nav-social" aria-label="Twitter/X">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <button class="btn-connect" id="connectWallet">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+                    Connect Wallet
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#markets" class="mobile-link">Markets</a>
+            <a href="#how-it-works" class="mobile-link">How It Works</a>
+            <a href="#faq" class="mobile-link">FAQ</a>
+            <a href="https://x.com/" target="_blank" rel="noopener" class="mobile-link">Twitter/X</a>
+            <button class="btn-connect mobile-connect" id="connectWalletMobile">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Live on BNB Chain
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-line-1">One Question.</span>
+                <span class="hero-line-2">Two Outcomes.</span>
+            </h1>
+            <p class="hero-subtitle">Predict. Stake. Win.</p>
+            <p class="hero-desc">Binary predictions based on Twitter activity. Pick a side, stake BNB, win the pool.</p>
+            <div class="hero-buttons">
+                <a href="#markets" class="btn-primary">
+                    Enter Round
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="https://pancakeswap.finance/swap?outputCurrency=CONTRACT_ADDRESS_PLACEHOLDER" target="_blank" rel="noopener" class="btn-secondary" data-ca="true">
+                    🦋 Buy
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-value" id="activePlayers">2,847</span>
+                    <span class="stat-label">Active Players</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-value" id="totalVolume">1,293 BNB</span>
+                    <span class="stat-label">Total Volume</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-value" id="biggestWin">12.4 BNB</span>
+                    <span class="stat-label">Biggest Win</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Markets -->
+    <section class="section" id="markets">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Live Markets</span>
+                <h2 class="section-title">Prediction Markets</h2>
+                <p class="section-desc">Binary predictions based on Twitter. Pick a side, stake BNB, win the pool.</p>
+            </div>
+            <div class="markets-grid">
+                <div class="market-card">
+                    <div class="market-header">
+                        <img src="https://pbs.twimg.com/profile_images/1902862156267360256/FWCbytCd_400x400.jpg" alt="CZ" class="market-avatar">
+                        <div class="market-info">
+                            <span class="market-author">@cz_binance</span>
+                            <span class="market-time">Ends in 1h 42m</span>
+                        </div>
+                        <span class="market-status live">LIVE</span>
+                    </div>
+                    <p class="market-question">Will CZ tweet within the next 2 hours?</p>
+                    <div class="market-odds">
+                        <button class="odds-btn odds-yes">
+                            <span>YES</span>
+                            <span class="odds-value">1.67x</span>
+                        </button>
+                        <button class="odds-btn odds-no">
+                            <span>NO</span>
+                            <span class="odds-value">2.50x</span>
+                        </button>
+                    </div>
+                    <div class="market-pool">
+                        <span>Pool: <strong>24.5 BNB</strong></span>
+                        <span>182 bets</span>
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <div class="market-header">
+                        <img src="https://pbs.twimg.com/profile_images/1745637757498880000/Y8mrzBh_400x400.jpg" alt="Binance" class="market-avatar">
+                        <div class="market-info">
+                            <span class="market-author">@binance</span>
+                            <span class="market-time">Ends in 3h 15m</span>
+                        </div>
+                        <span class="market-status live">LIVE</span>
+                    </div>
+                    <p class="market-question">Will Binance announce a new listing today?</p>
+                    <div class="market-odds">
+                        <button class="odds-btn odds-yes">
+                            <span>YES</span>
+                            <span class="odds-value">2.10x</span>
+                        </button>
+                        <button class="odds-btn odds-no">
+                            <span>NO</span>
+                            <span class="odds-value">1.45x</span>
+                        </button>
+                    </div>
+                    <div class="market-pool">
+                        <span>Pool: <strong>18.2 BNB</strong></span>
+                        <span>94 bets</span>
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <div class="market-header">
+                        <img src="https://pbs.twimg.com/profile_images/1677158922011635712/VW0OJ0DQ_400x400.jpg" alt="He Yi" class="market-avatar">
+                        <div class="market-info">
+                            <span class="market-author">@haborofficial</span>
+                            <span class="market-time">Ends in 5h 30m</span>
+                        </div>
+                        <span class="market-status live">LIVE</span>
+                    </div>
+                    <p class="market-question">Will He Yi tweet about a project today?</p>
+                    <div class="market-odds">
+                        <button class="odds-btn odds-yes">
+                            <span>YES</span>
+                            <span class="odds-value">1.85x</span>
+                        </button>
+                        <button class="odds-btn odds-no">
+                            <span>NO</span>
+                            <span class="odds-value">1.92x</span>
+                        </button>
+                    </div>
+                    <div class="market-pool">
+                        <span>Pool: <strong>31.7 BNB</strong></span>
+                        <span>156 bets</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Twitter Feed -->
+    <section class="section section-alt" id="twitter-feed">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Live Feed</span>
+                <h2 class="section-title">Real-Time Twitter Activity</h2>
+                <p class="section-desc">Markets are based on real activity from these accounts.</p>
+            </div>
+            <div class="feed-container">
+                <div class="feed-scroll" id="feedScroll">
+                    <div class="feed-item">
+                        <img src="https://pbs.twimg.com/profile_images/1902862156267360256/FWCbytCd_400x400.jpg" alt="CZ" class="feed-avatar">
+                        <div class="feed-content">
+                            <span class="feed-author">CZ 🔶 BNB @cz_binance</span>
+                            <p class="feed-text">Building is the best marketing. Ignore the noise, focus on fundamentals. 🔨</p>
+                            <span class="feed-time">Just now</span>
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <img src="https://pbs.twimg.com/profile_images/1745637757498880000/Y8mrzBh_400x400.jpg" alt="Binance" class="feed-avatar">
+                        <div class="feed-content">
+                            <span class="feed-author">Binance @binance</span>
+                            <p class="feed-text">📢 New listing announcement: We will list $TOKEN with Seed Tag applied. Trading opens today at 12:00 UTC.</p>
+                            <span class="feed-time">3 min ago</span>
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <img src="https://pbs.twimg.com/profile_images/1902862156267360256/FWCbytCd_400x400.jpg" alt="CZ" class="feed-avatar">
+                        <div class="feed-content">
+                            <span class="feed-author">CZ 🔶 BNB @cz_binance</span>
+                            <p class="feed-text">Winter is over, summer is here. Enjoy your weekend! ☀️</p>
+                            <span class="feed-time">8 min ago</span>
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <img src="https://pbs.twimg.com/profile_images/1677158922011635712/VW0OJ0DQ_400x400.jpg" alt="He Yi" class="feed-avatar">
+                        <div class="feed-content">
+                            <span class="feed-author">He Yi @haborofficial</span>
+                            <p class="feed-text">So excited about what we're building at Binance Labs. More news coming soon 🦋</p>
+                            <span class="feed-time">12 min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">How It Works</span>
+                <h2 class="section-title">From Connect to Collect</h2>
+                <p class="section-desc">Six simple steps.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Browse Markets</h3>
+                    <p class="step-desc">Browse live prediction markets based on Twitter activity.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Pick YES or NO</h3>
+                    <p class="step-desc">Choose your side on any binary question.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Enter Amount</h3>
+                    <p class="step-desc">Stake BNB into the pool. 3% fee applies.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h3 class="step-title">Wait for Result</h3>
+                    <p class="step-desc">Countdown runs. Twitter activity determines the outcome.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">05</div>
+                    <h3 class="step-title">Result Confirmed</h3>
+                    <p class="step-desc">On-chain verification ensures fairness.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">06</div>
+                    <h3 class="step-title">Collect Pool</h3>
+                    <p class="step-desc">Winners split the losers' pool. Rewards auto-sent to wallet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fees & Mechanics -->
+    <section class="section section-alt" id="fees">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Fees & Mechanics</span>
+                <h2 class="section-title">Transparent. Simple. Fair.</h2>
+            </div>
+            <div class="fees-grid">
+                <div class="fee-card">
+                    <div class="fee-icon">3%</div>
+                    <h3>Fee Per Bet</h3>
+                    <p>Simple, flat fee on every wager</p>
+                </div>
+                <div class="fee-card">
+                    <div class="fee-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Reward Pool</h3>
+                    <p>Increases winner earnings</p>
+                </div>
+                <div class="fee-card">
+                    <div class="fee-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                    </div>
+                    <h3>On-Chain Verified</h3>
+                    <p>BNB Smart Chain verification</p>
+                </div>
+                <div class="fee-card">
+                    <div class="fee-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 6 9 6 9Z"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 18 9 18 9Z"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    </div>
+                    <h3>Winner Takes All</h3>
+                    <p>Losers' pool → Winners</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contract Address -->
+    <section class="section" id="contract">
+        <div class="container">
+            <div class="ca-card">
+                <h2 class="ca-title">Contract Address</h2>
+                <p class="ca-subtitle">Verified on BSCScan</p>
+                <div class="ca-box">
+                    <code class="ca-address" data-ca="true" id="caDisplay">CONTRACT_ADDRESS_PLACEHOLDER</code>
+                    <button class="ca-copy-btn" id="copyCA" data-ca="true" aria-label="Copy contract address">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span id="copyText">Copy</span>
+                    </button>
+                </div>
+                <div class="ca-links">
+                    <a href="https://bscscan.com/token/CONTRACT_ADDRESS_PLACEHOLDER" target="_blank" rel="noopener" class="ca-link" data-ca="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        BSCScan
+                    </a>
+                    <a href="https://pancakeswap.finance/swap?outputCurrency=CONTRACT_ADDRESS_PLACEHOLDER" target="_blank" rel="noopener" class="ca-link" data-ca="true">
+                        🥞 PancakeSwap
+                    </a>
+                    <a href="https://dexscreener.com/bsc/CONTRACT_ADDRESS_PLACEHOLDER" target="_blank" rel="noopener" class="ca-link" data-ca="true">
+                        📊 DexScreener
+                    </a>
+                    <a href="https://poocoin.app/tokens/CONTRACT_ADDRESS_PLACEHOLDER" target="_blank" rel="noopener" class="ca-link" data-ca="true">
+                        💩 PooCoin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Different -->
+    <section class="section section-alt" id="why">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Why Different</span>
+                <h2 class="section-title">What Sets Us Apart</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>Pure Binary Decisions</h3>
+                    <p>No complex trades — pure binary choices with clear outcomes.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">👁️</div>
+                    <h3>Real-Time Pool Dynamics</h3>
+                    <p>Watch the pool grow in real-time as bets come in.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🔥</div>
+                    <h3>High Risk / High Reward</h3>
+                    <p>Winner takes all — the smaller side gets bigger returns.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🔗</div>
+                    <h3>Fully On-Chain</h3>
+                    <p>All bets and settlements verified on BNB Smart Chain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Make Your Choice.</h2>
+                <p class="cta-desc">Next round has started. Are you in?</p>
+                <a href="#markets" class="btn-primary btn-lg">
+                    Enter Round
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is ButterlyBinary?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>ButterlyBinary is a decentralized prediction market platform based on Twitter activity. Users can predict the Twitter behavior of key figures in the crypto space (such as CZ, official Binance accounts, etc.) and earn rewards by staking BNB. Each market is a simple binary question: YES or NO.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do prediction markets work?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Each prediction market is based on a specific Twitter event (e.g., "Will CZ tweet within 2 hours?"). Users choose YES or NO and stake BNB. After the countdown ends, the result is determined by actual Twitter activity. Winners split the losers' pool proportionally. Odds dynamically adjust based on the betting ratio of both sides.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I participate?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>1. Connect your MetaMask wallet<br>2. Make sure you have enough BNB<br>3. Browse live prediction markets<br>4. Click YES or NO to pick your side<br>5. Enter bet amount and confirm<br>6. Wait for countdown and result<br>7. If correct, rewards auto-sent to wallet</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What wallet do I need?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>MetaMask and WalletConnect-compatible wallets are supported. Make sure to switch to the BNB Smart Chain network.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is the minimum bet?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The minimum bet is 0.01 BNB.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>When are rewards distributed?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>After the prediction result is confirmed, rewards are automatically sent to your wallet within minutes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can I cancel a submitted bet?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Once a transaction is confirmed on-chain, bets cannot be reversed. Please confirm carefully before submitting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-icon">
+                        <span>BB</span>
+                    </div>
+                    <span class="logo-text">ButterlyBinary</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#markets">Markets</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="https://x.com/" target="_blank" rel="noopener">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        Twitter/X
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BUTTERLYBINAARY &mdash; All Rights Reserved</p>
+                <p class="footer-coming-soon">🚀 COMING SOON &mdash; Stay tuned</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
